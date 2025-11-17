@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASK LIST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            font-weight: bolder;
+            color: grey;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        body {
+
+            background-image: linear-gradient(20deg, rgb(8, 53, 213), rgb(176, 24, 193), rgba(255, 0, 0, 0.629));
+            color: #f5eff5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .task-list {
+            background-color: white;
+            text-align: center;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 1px 1px 3px 5px rgb(113, 45, 149);
+        }
+
+        h1 {
+            color: rgb(255, 0, 238);
+            margin-bottom: 10px;
+        }
+
+        .tasks {
+            text-align: left;
+            background-color: white;
+            color: rgb(85, 68, 240);
+            margin: 10px;
+            height: 207px;
+            width: 350px;
+            overflow: scroll;
+            margin-top: 23px;
+        }
+
+        .tasks ul {
+            padding-left: 20px;
+        }
+
+        .tasks li {
+            list-style-type: disc;
+            margin-bottom: 8px;
+            /* border-bottom: 2px solid rgb(229, 225, 225); */
+        }
+
+        .delete_task {
+            background-color: rgba(176, 171, 171, 0.532);
+            padding: 5px;
+            border: none;
+            border-radius: 20px;
+            float: right;
+            margin-top: -20px;
+        }
+
+        .add_task {
+            margin-top: -50px;
+            float: right;
+            font-size: 25px;
+            padding: 3px;
+            border-radius: 20px;
+            border: none;
+            background-color: rgb(229, 192, 221);
+        }
+
+        .list_task {
+            box-shadow: 4px 3px 7px -3px green;
+            margin-top: 10px;
+            padding: 3px;
+            
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="task-list">
+        <h1>TASK LIST 📃</h1>
+
+        <a href="/"><button class="add_task"><abbr title="Add Task" style="text-decoration: none;">➕</abbr></button></a>
+
+        <hr>
+
+        <div class="tasks">
+
+            <ul>
+                <% if(tasks.length==0) { %>
+                    <p>No Task Found</p>
+                    <% } %>
+                        <% tasks.forEach(tasks=> { %>
+                            <div class="list_task">
+                                <li>
+
+                                    <%= tasks.task %>
+
+                                        <form action="/delete/<%= tasks._id %>" method="post">
+                                            <button class="delete_task"><abbr title="Delete Task" style="text-decoration: none;">❌</abbr></button>
+                                        </form>
+                                </li>
+                            </div>
+
+                            <% }) %>
+            </ul>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
